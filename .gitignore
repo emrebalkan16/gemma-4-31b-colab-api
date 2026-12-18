@@ -1,9 +1,9 @@
-# Yerel erişim anahtarları
+# Local credentials
 .env
 .env.*
 !.env.example
 
-# Notebook, model ve çalışma zamanı dosyaları
+# Notebook checkpoints, model weights and runtime files
 .ipynb_checkpoints/
 gemma31bf16/
 *.safetensors

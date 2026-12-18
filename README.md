@@ -1,40 +1,48 @@
-# Gemma 4 31B IT · Colab üzerinden metin ve görsel API’si
+**English** · [Türkçe](./README.tr.md)
 
-[**Notebook’u incele**](./Gemma4_31B_it.ipynb) · [Google Colab](https://colab.research.google.com/) · [Model kartı](https://huggingface.co/google/gemma-4-31B-it)
+# Gemma 4 31B IT on Google Colab
 
-Bu notebook, Google’ın Gemma 4 31B IT modelini Colab GPU’suna yükler ve vLLM üzerinden OpenAI uyumlu bir sohbet API’si sunar. ngrok ile oluşturulan HTTPS adresini kullanarak kendi bilgisayarınızdan metin veya görsel gönderebilir, yanıtı akış halinde alabilirsiniz.
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![CUDA](https://img.shields.io/badge/CUDA-NVIDIA-76B900)
+![vLLM](https://img.shields.io/badge/server-vLLM-2563EB)
+![BF16](https://img.shields.io/badge/weights-BF16-6842C2)
 
-Model görselleri yorumlar ve metin üretir. Görsel üretimi bu kurulumun kapsamı dışındadır.
+Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a single A100 80 GB and send text or images from your computer. The [notebook](./Gemma4_31B_it.ipynb) serves an OpenAI-compatible chat API through vLLM and exposes it over HTTPS with ngrok. The model returns text and supports streaming, reasoning and tool calls.
 
-## Hızlı başlangıç
+```mermaid
+flowchart LR
+    A[Python client] -->|HTTPS + API key| B[ngrok]
+    B --> C[vLLM on port 8000]
+    C --> D[Gemma 4 31B on Colab GPU]
+```
 
-1. [Notebook dosyasını](./Gemma4_31B_it.ipynb) indirin. Colab’da **Dosya → Not defteri yükle** ile açın. Alternatif olarak Colab’ın **GitHub** sekmesine bu deponun adresini yapıştırın.
-2. **Çalışma zamanı → Çalışma zamanı türünü değiştir** menüsünden GPU seçin. Bu yapılandırma **A100 80 GB** için hazırlandı. A100 40 GB, BF16 ağırlıklarını tek başına barındıramaz.
-3. Sol menüdeki anahtar simgesinden aşağıdaki sırları ekleyin ve bu notebook için erişimi açın.
-4. **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullanın. İlk çalıştırmada bağımlılıklar ve model ağırlıkları indirilir. Son hücredeki `STOP = False` değerini koruyun.
-5. **8. adımda** yazdırılan, `/v1` ile biten adresi istemcinize kopyalayın. Colab oturumu açık kaldığı sürece tüneli kullanabilirsiniz.
+## Quick start
 
-### Colab Secrets
+1. Open the notebook with the Colab button above. Select **Runtime → Change runtime type** and choose an **A100 80 GB**. A 40 GB A100 cannot hold the BF16 weights on its own.
+2. Open **Secrets** in the Colab sidebar. Add the values below and enable notebook access.
+3. Select **Runtime → Run all**. Leave `STOP = False` in step 9. The first launch installs dependencies and downloads the model.
+4. Copy the **base URL ending in `/v1`** from step 8. Keep the runtime connected while using the API.
 
-| Ad | Ne için kullanılır? |
+| Colab secret | Purpose |
 | --- | --- |
-| `NGROK_TOKEN` | [ngrok hesabınızdan](https://dashboard.ngrok.com/get-started/your-authtoken) aldığınız tünel kimlik bilgisi. Eksikse notebook çalışırken sorulur. |
-| `VLLM_API_KEY` | Sunucunun ve istemcinin paylaştığı API anahtarı. En az 32 karakterlik, boşluksuz, rastgele bir ASCII değeri seçin. Eksikse notebook geçici bir anahtar üretir. |
-| `HF_TOKEN` | İsteğe bağlı [Hugging Face erişim anahtarı](https://huggingface.co/settings/tokens). Model indirilirken kullanılır. |
+| `NGROK_TOKEN` | [ngrok authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) for the tunnel. The notebook prompts you if missing. |
+| `VLLM_API_KEY` | Shared API key for the server and client. Use at least 32 random ASCII characters without spaces. The notebook generates a temporary key if omitted. |
+| `HF_TOKEN` | Optional [Hugging Face token](https://huggingface.co/settings/tokens) for downloads. |
 
-**Gizlilik:** Yerel istemcinin yalnızca vLLM anahtarına ve sunucu adresine ihtiyacı vardır. ngrok ve Hugging Face anahtarlarını istemciye kopyalamayın. Notebook’u paylaşmadan önce hücre çıktılarını temizleyin. Özellikle `SHOW_KEY = True` kullanırsanız anahtar çıktıda görünür.
+Keep the ngrok and Hugging Face tokens in Colab. The local client needs only the base URL and vLLM key. Clear notebook outputs before sharing, especially if you enabled `SHOW_KEY`.
 
-## Bilgisayarınızdan ilk istek
+## Send a streaming request
 
-Proje klasöründe aşağıdaki paketleri kurun.
+On your computer, install the client dependencies in the project directory.
 
 ```bash
 python -m pip install openai python-dotenv
 ```
 
-Yerel `.env` dosyanız yoksa [.env.example](./.env.example) dosyasını `.env` adıyla kopyalayın. `GEMMA_BASE_URL` alanına 8. adımdaki tam adresi, `VLLM_API_KEY` alanına Colab’da kullandığınız API anahtarını yazın. Notebook yerel `.env` dosyasını kendiliğinden okumaz.
+If you do not already have a local `.env`, copy [.env.example](./.env.example) to `.env`. Set `GEMMA_BASE_URL` to the URL from step 8 and `VLLM_API_KEY` to the same key used in Colab. Colab does not read this local file.
 
-Aşağıdaki örnek, bulunduğunuz klasörde `foto.jpg` varsa görseli açıklar. Dosya yoksa bir metin sorusu sorar.
+The example asks a text question by default. Place a JPEG named `photo.jpg` in the current directory to send it for analysis instead.
 
 ```python
 import base64
@@ -51,59 +59,60 @@ client = OpenAI(
     default_headers={"ngrok-skip-browser-warning": "1"},
 )
 
-foto = Path("foto.jpg")
-icerik = [{"type": "text", "text": "Ankara hakkında kısa bir bilgi ver."}]
-if foto.is_file():
-    veri = base64.b64encode(foto.read_bytes()).decode("ascii")
-    icerik = [
-        {"type": "text", "text": "Fotoğrafı Türkçe açıkla."},
-        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{veri}"}},
+photo = Path("photo.jpg")
+content = [{"type": "text", "text": "Tell me one interesting fact about Ankara."}]
+if photo.is_file():
+    data = base64.b64encode(photo.read_bytes()).decode("ascii")
+    content = [
+        {"type": "text", "text": "Describe this photo."},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{data}"}},
     ]
 
-akis = client.chat.completions.create(
+stream = client.chat.completions.create(
     model="gemma-4-31B",
-    messages=[{"role": "user", "content": icerik}],
+    messages=[{"role": "user", "content": content}],
     stream=True,
     max_tokens=512,
     extra_body={"chat_template_kwargs": {"enable_thinking": False}},
 )
-for parca in akis:
-    if parca.choices:
-        print(parca.choices[0].delta.content or "", end="", flush=True)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
 print()
 ```
 
-Düşünme modunu denemek için `enable_thinking` değerini `True` yapın. Düşünme sırasında üretilen tokenlar da yanıt bütçesini tüketir. Nihai yanıt yarıda kalırsa `max_tokens` değerini artırın.
+Set `enable_thinking` to `True` to try reasoning. Reasoning tokens count toward `max_tokens`, so increase the budget if the final answer is cut off.
 
-## Çalışan yapılandırma
+## Server configuration
 
-| Ayar | Değer |
+| Setting | Default |
 | --- | --- |
-| Kaynak model | `google/gemma-4-31B-it` |
-| API model adı | `gemma-4-31B` (büyük/küçük harfe dikkat edin) |
-| Ağırlıklar | BF16, safetensors, CPU aktarımı kapalı |
-| Bağlam | 65.536 token, görseller ve yanıt dahil |
-| Eşzamanlı istek | En fazla 4 (`--max-num-seqs 4`) |
-| Görsel sınırı | İstek başına 6 görsel, doğrudan video girişi kapalı |
-| Yerel sunucu | `127.0.0.1:8000` |
-| vLLM GPU bellek hedefi | %96 |
+| API model ID | `gemma-4-31B` (case-sensitive) |
+| Weights | BF16 safetensors, no CPU offload |
+| Context per request | 65,536 tokens including images and output |
+| Concurrent requests | Up to 4 (`--max-num-seqs 4`) |
+| Vision | Up to 6 images per request, direct video input disabled |
+| Local address | `127.0.0.1:8000` |
+| GPU memory target | 96% |
 
-İstekler KV önbelleğini paylaşır. Dört isteğin aynı anda 65.536 token kullanabileceği garanti edilmez.
+Requests share the KV cache. Four simultaneous requests may not each fit a full 64K context.
 
-A100 80 GB üzerinde tek eşzamanlı istek ayarıyla sunucu 65.536 token sınırı bildirdi. Kısa metin, görsel, akış ve düşünme istekleri başarıyla yanıtlandı. Tam 65.536 token veya dört eşzamanlı istekle yük testi yapılmadı. Aynı GPU’da 256K denemesi bellek yetersizliğiyle sonuçlandı.
+### Observed performance
 
-## Oturumu yönetme
+With one active request on an A100 80 GB, the API reported a 65,536-token context limit. A short text request returned its first token in **0.89 s** and a simple image request in **1.05 s** over ngrok. These are individual observations, including network latency. Full-context and four-request load tests are still unverified. A 256K launch ran out of memory on this GPU.
 
-| Yapmak istediğiniz işlem | Çalıştırılacak adım |
+## Manage the session
+
+| Task | Notebook steps |
 | --- | --- |
-| Model adı, bağlam sınırı ve anahtar kontrolünü tekrarlamak | **7** |
-| Modeli yeniden yüklemeden tüneli yenilemek | **8**. Yeni adresi yerel `.env` dosyasına yazın. |
-| GPU belleğini serbest bırakmak ve tüneli kapatmak | **9**. `STOP = True` yapıp hücreyi çalıştırın. |
-| Aynı oturumda modeli yeniden başlatmak | `STOP = False` değerini geri yükleyip **6–8** adımlarını çalıştırın. |
+| Verify authentication, model ID and context limit | Run **7**. |
+| Refresh the tunnel without reloading weights | Run **8** and update the URL in your local `.env`. |
+| Release GPU memory and close the tunnel | Set `STOP = True` and run **9**. |
+| Restart in the same session | Restore `STOP = False` and run **6–8**. |
 
-## Sorun giderme
+## Troubleshooting
 
-- **401 veya 403** — İstemcideki `VLLM_API_KEY` ile sunucunun başlatıldığı anahtarın eşleştiğini kontrol edin.
-- **404** — İstemci adresi yalnızca bir kez `/v1` ile bitmeli. Model adını 8. adımdaki haliyle kullanın.
-- **502 / ERR_NGROK_8012** — Önce 7. adımı çalıştırın. Yerel API yanıt vermiyorsa 6. adımın çıktısını ve `/content/gemma31bf16/server.log` dosyasını inceleyin. Yerel kontrol geçince 8. adımı çalıştırın.
-- **CUDA out of memory** — GPU modelini ve boş belleği kontrol edin. 80 GB kartta gerekirse 1. adımdaki `CTX` değerini `32768` yapıp notebook’u baştan çalıştırın.
+- **401 or 403** — Check that the local API key matches the one used when vLLM started.
+- **404** — Confirm that the base URL ends in exactly one `/v1` and the model ID matches step 8.
+- **502 or ERR_NGROK_8012** — Run step 7. If the local check fails, inspect step 6 and `/content/gemma31bf16/server.log`. Once the local check passes, rerun step 8.
+- **CUDA out of memory** — Check the GPU and free VRAM. On an 80 GB card, try `CTX = 32768` in step 1 and run the notebook again.
