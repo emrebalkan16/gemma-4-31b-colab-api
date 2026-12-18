@@ -38,7 +38,7 @@ python -m pip install openai python-dotenv
 
 Yerel `.env` dosyanız yoksa [.env.example](./.env.example) dosyasını `.env` adıyla kopyalayın. `GEMMA_BASE_URL` alanına 8. adımdaki tam adresi, `VLLM_API_KEY` alanına Colab’da kullandığınız API anahtarını yazın. Notebook yerel `.env` dosyasını kendiliğinden okumaz.
 
-Aşağıdaki örnek, bulunduğunuz klasörde `foto.jpg` varsa görseli açıklar. Dosya yoksa bir metin sorusu sorar.
+Aşağıdaki örnek, bulunduğunuz klasörde `photo.jpg` varsa görseli açıklar. Dosya yoksa bir metin sorusu sorar.
 
 ```python
 import base64
@@ -55,25 +55,25 @@ client = OpenAI(
     default_headers={"ngrok-skip-browser-warning": "1"},
 )
 
-foto = Path("foto.jpg")
-icerik = [{"type": "text", "text": "Ankara hakkında kısa bir bilgi ver."}]
-if foto.is_file():
-    veri = base64.b64encode(foto.read_bytes()).decode("ascii")
-    icerik = [
-        {"type": "text", "text": "Fotoğrafı Türkçe açıkla."},
-        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{veri}"}},
+photo = Path("photo.jpg")
+content = [{"type": "text", "text": "Tell me one interesting fact about Ankara."}]
+if photo.is_file():
+    data = base64.b64encode(photo.read_bytes()).decode("ascii")
+    content = [
+        {"type": "text", "text": "Describe this photo."},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{data}"}},
     ]
 
-akis = client.chat.completions.create(
+stream = client.chat.completions.create(
     model="gemma-4-31B",
-    messages=[{"role": "user", "content": icerik}],
+    messages=[{"role": "user", "content": content}],
     stream=True,
     max_tokens=512,
     extra_body={"chat_template_kwargs": {"enable_thinking": False}},
 )
-for parca in akis:
-    if parca.choices:
-        print(parca.choices[0].delta.content or "", end="", flush=True)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
 print()
 ```
 
