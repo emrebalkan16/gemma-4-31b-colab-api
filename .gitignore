@@ -1,0 +1,12 @@
+# Yerel erişim anahtarları
+.env
+.env.*
+!.env.example
+
+# Notebook, model ve çalışma zamanı dosyaları
+.ipynb_checkpoints/
+gemma31bf16/
+*.safetensors
+*.log
+.venv/
+__pycache__/
