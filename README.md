@@ -11,10 +11,11 @@
 Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a single A100 80 GB and send text or images from your computer. The [notebook](./Gemma4_31B_it.ipynb) serves an OpenAI-compatible chat API through vLLM and exposes it over HTTPS with ngrok. The model returns text and supports streaming, reasoning and tool calls.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"rankSpacing": 24, "padding": 8}}}%%
+flowchart TD
     A[Python client] -->|HTTPS + API key| B[ngrok]
-    B --> C[vLLM on port 8000]
-    C --> D[Gemma 4 31B on Colab GPU]
+    B --> C[vLLM · port 8000]
+    C --> D[Gemma 4 31B · Colab GPU]
 ```
 
 ## Quick start
