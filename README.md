@@ -1,6 +1,6 @@
 **English** · [Türkçe](./README.tr.md)
 
-# Gemma 4 31B IT on Google Colab
+# Gemma 4 31B · Multimodal API
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
