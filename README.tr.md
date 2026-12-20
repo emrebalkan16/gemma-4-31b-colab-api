@@ -10,6 +10,10 @@ Bu notebook, Google’ın Gemma 4 31B IT modelini Colab GPU’suna yükler ve vL
 
 Model görselleri yorumlar ve metin üretir. Görsel üretimi bu kurulumun kapsamı dışındadır.
 
+<p align="center">
+  <img src="./docs/flow-tr.svg" width="280" alt="Python istemcisi · HTTPS + API anahtarı · ngrok · vLLM · Gemma 4 31B">
+</p>
+
 ## Hızlı başlangıç
 
 1. [Notebook dosyasını](./Gemma4_31B_it.ipynb) indirin. Colab’da **Dosya → Not defteri yükle** ile açın. Alternatif olarak Colab’ın **GitHub** sekmesine bu deponun adresini yapıştırın.

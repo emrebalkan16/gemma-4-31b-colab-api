@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="274" viewBox="0 0 280 274">
+  <title>Python istemcisi · HTTPS + API anahtarı · ngrok · vLLM · Gemma 4 31B</title>
+  <path d="M140 42V230" stroke="#8192a7" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#f8fafc">
+    <rect x="50" y="57" width="180" height="22" rx="11" fill="#12685e"/>
+    <text x="140" y="73" font-size="12">HTTPS + API anahtarı</text>
+    <rect x="25" y="2" width="230" height="44" rx="9" fill="#1e293b" stroke="#75859b"/>
+    <text x="140" y="29">Python istemcisi</text>
+    <rect x="25" y="92" width="230" height="44" rx="9" fill="#1e293b" stroke="#75859b"/>
+    <text x="140" y="119">ngrok</text>
+    <rect x="25" y="160" width="230" height="44" rx="9" fill="#1e293b" stroke="#75859b"/>
+    <text x="140" y="187">vLLM · 8000</text>
+    <rect x="25" y="228" width="230" height="44" rx="9" fill="#4338a0" stroke="#75859b"/>
+    <text x="140" y="255">Gemma 4 31B · Colab GPU</text>
+  </g>
+</svg>
