@@ -18,7 +18,7 @@ Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a s
 
 1. Open the notebook with the Colab button above. Select **Runtime → Change runtime type** and choose an **A100 80 GB**. A 40 GB A100 cannot hold the BF16 weights on its own.
 2. Open **Secrets** in the Colab sidebar. Add the values below and enable notebook access.
-3. Select **Runtime → Run all**. Leave `STOP = False` in step 9. The first launch installs dependencies and downloads the model.
+3. Run steps 1–8 to keep the server running. Step 9 shuts it down by default (`STOP = True`). Before **Run all**, set `STOP = False` in step 9 to keep it online. The first launch installs dependencies and downloads the model.
 4. Copy the **base URL ending in `/v1`** from step 8. Keep the runtime connected while using the API.
 
 | Colab secret | Purpose |
@@ -107,7 +107,7 @@ In an earlier configuration with one active request on an A100 80 GB, the API re
 | Verify authentication, model ID and context limit | Run **7**. |
 | Refresh the tunnel without reloading weights | Run **8** and update the URL in your local `.env`. |
 | Release GPU memory and close the tunnel | Set `STOP = True` and run **9**. |
-| Restart in the same session | Restore `STOP = False` and run **6–8**. |
+| Restart in the same session | Run **6–8**. |
 
 ## Troubleshooting
 
