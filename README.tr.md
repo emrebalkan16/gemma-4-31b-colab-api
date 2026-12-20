@@ -19,7 +19,7 @@ Model görselleri yorumlar ve metin üretir. Görsel üretimi bu kurulumun kapsa
 1. [Notebook dosyasını](./Gemma4_31B_it.ipynb) indirin. Colab’da **Dosya → Not defteri yükle** ile açın. Alternatif olarak Colab’ın **GitHub** sekmesine bu deponun adresini yapıştırın.
 2. **Çalışma zamanı → Çalışma zamanı türünü değiştir** menüsünden GPU seçin. Bu yapılandırma **A100 80 GB** için hazırlandı. A100 40 GB, BF16 ağırlıklarını tek başına barındıramaz.
 3. Sol menüdeki anahtar simgesinden aşağıdaki sırları ekleyin ve bu notebook için erişimi açın.
-4. Sunucuyu açık tutmak için 1–8. adımları çalıştırın. 9. adım varsayılan olarak sunucuyu kapatır (`STOP = True`). **Tümünü çalıştır** ile sunucunun açık kalması için önce 9. adımda `STOP = False` yapın. İlk çalıştırmada bağımlılıklar ve model ağırlıkları indirilir.
+4. **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullanın. İlk çalıştırmada bağımlılıklar ve model ağırlıkları indirilir. Son hücredeki `STOP = False` değerini koruyun.
 5. **8. adımda** yazdırılan, `/v1` ile biten adresi istemcinize kopyalayın. Colab oturumu açık kaldığı sürece tüneli kullanabilirsiniz.
 
 ### Colab Secrets
@@ -109,7 +109,7 @@ Düşünme modunu denemek için `enable_thinking` değerini `True` yapın. Düş
 | Model adı, bağlam sınırı ve anahtar kontrolünü tekrarlamak | **7** |
 | Modeli yeniden yüklemeden tüneli yenilemek | **8**. Yeni adresi yerel `.env` dosyasına yazın. |
 | GPU belleğini serbest bırakmak ve tüneli kapatmak | **9**. `STOP = True` yapıp hücreyi çalıştırın. |
-| Aynı oturumda modeli yeniden başlatmak | **6–8** adımlarını çalıştırın. |
+| Aynı oturumda modeli yeniden başlatmak | `STOP = False` değerini geri yükleyip **6–8** adımlarını çalıştırın. |
 
 ## Sorun giderme
 
