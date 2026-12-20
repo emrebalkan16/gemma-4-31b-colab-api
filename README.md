@@ -94,13 +94,15 @@ Set `enable_thinking` to `True` to try reasoning. Reasoning tokens count toward 
 | Concurrent requests | Up to 4 (`--max-num-seqs 4`) |
 | Vision | Up to 6 images per request, direct video input disabled |
 | Local address | `127.0.0.1:8000` |
-| GPU memory target | 96% |
+| GPU memory target | 94% |
+| Token budget per scheduler iteration | 4,096 across all requests |
+| Image processor | max_soft_tokens=1120 |
 
 Requests share the KV cache. Four simultaneous requests may not each fit a full 64K context.
 
 ### Observed performance
 
-With one active request on an A100 80 GB, the API reported a 65,536-token context limit. A short text request returned its first token in **0.89 s** and a simple image request in **1.05 s** over ngrok. These are individual observations, including network latency. Full-context and four-request load tests are still unverified. A 256K launch ran out of memory on this GPU.
+In an earlier configuration with one active request on an A100 80 GB, the API reported a 65,536-token context limit. A short text request returned its first token in **0.89 s** and a simple image request in **1.05 s** over ngrok. These are individual observations, including network latency. Full-context and four-request load tests are still unverified. A 256K launch ran out of memory on this GPU.
 
 ## Manage the session
 

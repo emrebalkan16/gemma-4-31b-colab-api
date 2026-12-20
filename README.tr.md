@@ -90,11 +90,13 @@ Düşünme modunu denemek için `enable_thinking` değerini `True` yapın. Düş
 | Eşzamanlı istek | En fazla 4 (`--max-num-seqs 4`) |
 | Görsel sınırı | İstek başına 6 görsel, doğrudan video girişi kapalı |
 | Yerel sunucu | `127.0.0.1:8000` |
-| vLLM GPU bellek hedefi | %96 |
+| vLLM GPU bellek hedefi | %94 |
+| Her zamanlama adımındaki token sınırı | Tüm istekler için toplam 4.096 |
+| Görsel işleme ayarı | max_soft_tokens=1120 |
 
 İstekler KV önbelleğini paylaşır. Dört isteğin aynı anda 65.536 token kullanabileceği garanti edilmez.
 
-A100 80 GB üzerinde tek eşzamanlı istek ayarıyla sunucu 65.536 token sınırı bildirdi. Kısa metin, görsel, akış ve düşünme istekleri başarıyla yanıtlandı. Tam 65.536 token veya dört eşzamanlı istekle yük testi yapılmadı. Aynı GPU’da 256K denemesi bellek yetersizliğiyle sonuçlandı.
+Önceki yapılandırmada A100 80 GB üzerinde tek eşzamanlı istek ayarıyla sunucu 65.536 token sınırı bildirdi. Kısa metin, görsel, akış ve düşünme istekleri başarıyla yanıtlandı. Tam 65.536 token veya dört eşzamanlı istekle yük testi yapılmadı. Aynı GPU’da 256K denemesi bellek yetersizliğiyle sonuçlandı.
 
 ## Oturumu yönetme
 
