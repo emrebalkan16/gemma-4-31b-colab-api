@@ -3,6 +3,10 @@
 # Gemma 4 31B · Multimodal API
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![CUDA NVIDIA](https://img.shields.io/badge/CUDA-NVIDIA-76B900)
+![Sunucu vLLM](https://img.shields.io/badge/Sunucu-vLLM-2563EB)
+![Ağırlıklar BF16](https://img.shields.io/badge/A%C4%9F%C4%B1rl%C4%B1klar-BF16-6750cc)
 
 [**Notebook’u incele**](./Gemma4_31B_it.ipynb) · [Google Colab](https://colab.research.google.com/) · [Model kartı](https://huggingface.co/google/gemma-4-31B-it)
 

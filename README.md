@@ -4,9 +4,9 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
-![CUDA](https://img.shields.io/badge/CUDA-NVIDIA-76B900)
-![vLLM](https://img.shields.io/badge/server-vLLM-2563EB)
-![BF16](https://img.shields.io/badge/weights-BF16-6842C2)
+![CUDA NVIDIA](https://img.shields.io/badge/CUDA-NVIDIA-76B900)
+![Server vLLM](https://img.shields.io/badge/Server-vLLM-2563EB)
+![Weights BF16](https://img.shields.io/badge/Weights-BF16-6750cc)
 
 Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a single A100 80 GB or RTX PRO 6000 Blackwell 96 GB and send text or images from your computer. The [notebook](./Gemma4_31B_it.ipynb) serves an OpenAI-compatible chat API through vLLM and exposes it over HTTPS with ngrok. The model returns text and supports streaming, reasoning and tool calls.
 
