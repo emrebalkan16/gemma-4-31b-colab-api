@@ -8,7 +8,7 @@
 ![vLLM](https://img.shields.io/badge/server-vLLM-2563EB)
 ![BF16](https://img.shields.io/badge/weights-BF16-6842C2)
 
-Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a single A100 80 GB and send text or images from your computer. The [notebook](./Gemma4_31B_it.ipynb) serves an OpenAI-compatible chat API through vLLM and exposes it over HTTPS with ngrok. The model returns text and supports streaming, reasoning and tool calls.
+Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a single A100 80 GB or RTX PRO 6000 Blackwell 96 GB and send text or images from your computer. The [notebook](./Gemma4_31B_it.ipynb) serves an OpenAI-compatible chat API through vLLM and exposes it over HTTPS with ngrok. The model returns text and supports streaming, reasoning and tool calls.
 
 <p align="center">
   <img src="./docs/flow-en.svg" width="280" alt="Python client · HTTPS + API key · ngrok · vLLM · Gemma 4 31B">
@@ -16,7 +16,7 @@ Run [Google Gemma 4 31B IT](https://huggingface.co/google/gemma-4-31B-it) on a s
 
 ## Quick start
 
-1. Open the notebook with the Colab button above. Select **Runtime → Change runtime type** and choose an **A100 80 GB**. A 40 GB A100 cannot hold the BF16 weights on its own.
+1. Open the notebook with the Colab button above. Select **Runtime → Change runtime type** and choose an **A100 80 GB** or **RTX PRO 6000 Blackwell 96 GB**. A 40 GB A100 cannot hold the BF16 weights on its own. The notebook checks for compute capability 8.0 or newer and at least 70 GiB of free VRAM, not for a GPU name.
 2. Open **Secrets** in the Colab sidebar. Add the values below and enable notebook access.
 3. Select **Runtime → Run all**. Leave `STOP = False` in step 9. The first launch installs dependencies and downloads the model.
 4. Copy the **base URL ending in `/v1`** from step 8. Keep the runtime connected while using the API.

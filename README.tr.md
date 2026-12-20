@@ -17,7 +17,7 @@ Model görselleri yorumlar ve metin üretir. Görsel üretimi bu kurulumun kapsa
 ## Hızlı başlangıç
 
 1. [Notebook dosyasını](./Gemma4_31B_it.ipynb) indirin. Colab’da **Dosya → Not defteri yükle** ile açın. Alternatif olarak Colab’ın **GitHub** sekmesine bu deponun adresini yapıştırın.
-2. **Çalışma zamanı → Çalışma zamanı türünü değiştir** menüsünden GPU seçin. Bu yapılandırma **A100 80 GB** için hazırlandı. A100 40 GB, BF16 ağırlıklarını tek başına barındıramaz.
+2. **Çalışma zamanı → Çalışma zamanı türünü değiştir** menüsünden GPU seçin. Bu yapılandırma **A100 80 GB** ve **RTX PRO 6000 Blackwell 96 GB** ile kullanılabilir. A100 40 GB, BF16 ağırlıklarını tek başına barındıramaz. Notebook GPU adına değil, en az 8.0 işlem kapasitesine ve en az 70 GiB boş belleğe bakar.
 3. Sol menüdeki anahtar simgesinden aşağıdaki sırları ekleyin ve bu notebook için erişimi açın.
 4. **Çalışma zamanı → Tümünü çalıştır** seçeneğini kullanın. İlk çalıştırmada bağımlılıklar ve model ağırlıkları indirilir. Son hücredeki `STOP = False` değerini koruyun.
 5. **8. adımda** yazdırılan, `/v1` ile biten adresi istemcinize kopyalayın. Colab oturumu açık kaldığı sürece tüneli kullanabilirsiniz.
