@@ -2,7 +2,7 @@
 
 # Gemma 4 31B · Multimodal API
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/emrebalkan16/gemma-4-31b-colab-api/blob/main/Gemma4_31B_it.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
 ![CUDA NVIDIA](https://img.shields.io/badge/CUDA-NVIDIA-76B900)
 ![Server vLLM](https://img.shields.io/badge/Server-vLLM-2563EB)
